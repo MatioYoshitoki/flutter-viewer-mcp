@@ -1,0 +1,17 @@
+{
+  "name": "flutter-mcp-preview-plugin",
+  "version": "1.0.0",
+  "description": "Flutter 组件 MCP 预览插件",
+  "type": "module",
+  "scripts": {
+    "preview": "tsx scripts/preview-flutter.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.59.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0"
+  }
+}

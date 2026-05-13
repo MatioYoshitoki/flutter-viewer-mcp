@@ -1,0 +1,57 @@
+{
+  "name": "flutter-mcp-preview",
+  "version": "1.0.0",
+  "description": "Flutter 组件 MCP 预览插件 —— 仿照 vite-server-manager 设计理念，单端口多 worktree 支持",
+  "tools": [
+    {
+      "name": "scan_flutter_widgets",
+      "description": "扫描 Flutter 项目的 lib/ 目录，自动提取所有 StatelessWidget / StatefulWidget 类，生成 flutter_preview/lib/widget_registry.dart 注册表。Agent 写完新的 Dart widget 后应先调用此工具。",
+      "command": ["npx", "tsx", "scripts/scan-flutter-widgets.ts"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Flutter 项目根目录"
+          }
+        },
+        "required": ["cwd"]
+      }
+    },
+    {
+      "name": "preview_flutter_widget",
+      "description": "预览并截图指定的 Flutter Widget。自动确保 Flutter Web 构建产物就绪，启动预览服务，截图后返回 base64 图片。如果 widget_registry.dart 过期会自动重新扫描。",
+      "command": ["npx", "tsx", "scripts/preview-flutter.ts"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Flutter 项目根目录（worktree 路径）"
+          },
+          "widget": {
+            "type": "string",
+            "description": "Widget 名称，如 MyButton。会先尝试从 widget_registry 查找，找不到时自动触发扫描。"
+          },
+          "props": {
+            "type": "object",
+            "description": "传递给 Widget 的 props（JSON 对象）"
+          },
+          "viewport": {
+            "type": "object",
+            "description": "视口尺寸，默认 390×844",
+            "properties": {
+              "width": { "type": "number" },
+              "height": { "type": "number" }
+            }
+          },
+          "extract_info": {
+            "type": "boolean",
+            "description": "是否提取页面结构信息（DOM、Canvas、文本、元素统计）"
+          }
+        },
+        "required": ["cwd", "widget"]
+      }
+    }
+  ]
+}
